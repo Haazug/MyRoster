@@ -16,9 +16,9 @@ export default function OnboardingPopups(){
   setPlat(detect())
   const standalone=window.matchMedia('(display-mode: standalone)').matches||(navigator as any).standalone
   const first=!localStorage.getItem(kInst)&&!standalone
-  if(first)setStep('install');else if(!localStorage.getItem(kNews))setStep('news')
+  if(first)setStep('install');
  }catch{}},[]) // eslint-disable-line
- const next=()=>{try{if(step==='install'){localStorage.setItem(kInst,'1');setStep(localStorage.getItem(kNews)?'none':'news')}else{localStorage.setItem(kNews,'1');setStep('none')}}catch{setStep('none')}}
+ const next=()=>{try{if(step==='install'){localStorage.setItem(kInst,'1');setStep('none')}else{localStorage.setItem(kNews,'1');setStep('none')}}catch{setStep('none')}}
  if(step==='none')return null
  return <div className="fixed inset-0 z-[95] flex items-end justify-center bg-black/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true">
   <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#111217] p-6 text-white">

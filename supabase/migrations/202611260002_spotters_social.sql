@@ -1,0 +1,15 @@
+create table if not exists public.spotter_likes(photo_id uuid references public.spotter_photos on delete cascade, user_id uuid references auth.users on delete cascade, primary key(photo_id,user_id));
+create table if not exists public.spotter_comments(id uuid primary key default gen_random_uuid(), photo_id uuid not null references public.spotter_photos on delete cascade, user_id uuid not null references auth.users on delete cascade, author text, body text not null check (char_length(body)<=300), created_at timestamptz not null default now());
+create table if not exists public.spotter_follows(follower uuid references auth.users on delete cascade, followed uuid references auth.users on delete cascade, primary key(follower,followed));
+alter table public.spotter_likes enable row level security;
+alter table public.spotter_comments enable row level security;
+alter table public.spotter_follows enable row level security;
+drop policy if exists "likes ver" on public.spotter_likes; create policy "likes ver" on public.spotter_likes for select using (true);
+drop policy if exists "likes meus" on public.spotter_likes; create policy "likes meus" on public.spotter_likes for insert to authenticated with check (user_id=auth.uid());
+drop policy if exists "likes tirar" on public.spotter_likes; create policy "likes tirar" on public.spotter_likes for delete to authenticated using (user_id=auth.uid());
+drop policy if exists "coment ver" on public.spotter_comments; create policy "coment ver" on public.spotter_comments for select using (true);
+drop policy if exists "coment meus" on public.spotter_comments; create policy "coment meus" on public.spotter_comments for insert to authenticated with check (user_id=auth.uid());
+drop policy if exists "coment apagar" on public.spotter_comments; create policy "coment apagar" on public.spotter_comments for delete to authenticated using (user_id=auth.uid());
+drop policy if exists "seg ver" on public.spotter_follows; create policy "seg ver" on public.spotter_follows for select using (true);
+drop policy if exists "seg meus" on public.spotter_follows; create policy "seg meus" on public.spotter_follows for insert to authenticated with check (follower=auth.uid());
+drop policy if exists "seg tirar" on public.spotter_follows; create policy "seg tirar" on public.spotter_follows for delete to authenticated using (follower=auth.uid());
