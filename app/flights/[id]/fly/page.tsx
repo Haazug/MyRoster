@@ -1,4 +1,5 @@
 'use client'
+import WorldClockFull from '@/components/WorldClockFull'
 import BackLink from '@/components/BackLink'
 
 import Link from 'next/link'
@@ -80,7 +81,8 @@ export default function FlyNowPage() {
 
   const [info, setInfo] = useState<FlightInfo | null>(null)
   const [checked, setChecked] = useState(false)
-  const [showChecklist,setShowChecklist] = useState(true)
+  const [showChecklist,setShowChecklist] = useState(false)
+  const [clockOpen,setClockOpen] = useState(false)
   const [statuses, setStatuses] = useState<Record<string, Status>>({})
   const [takeoffAt, setTakeoffAt] = useState<number | null>(null)
   const [now, setNow] = useState(0)
@@ -579,6 +581,8 @@ export default function FlyNowPage() {
             </button>
           )}
 
+          {clockOpen&&<WorldClockFull onClose={()=>setClockOpen(false)}/>}
+          <button type="button" onClick={()=>setClockOpen(true)} className="mt-5 flex min-h-11 w-full items-center justify-between rounded-2xl bg-white/[.06] px-4 text-sm text-white">Relógio mundial<span aria-hidden>⛶</span></button>
           <button type="button" aria-expanded={showChecklist} onClick={()=>setShowChecklist(!showChecklist)} className="mt-5 flex min-h-11 w-full items-center justify-between text-xs text-white/45">{tr('fly.checklist')}<span>{showChecklist?'−':'+'}</span></button>
           <ul className="divide-y divide-white/[.06]">
             {STEPS.map((s,index) => {

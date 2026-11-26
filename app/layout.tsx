@@ -19,6 +19,7 @@ import LegalFooter from '@/components/LegalFooter'
 import {APP_RELEASE} from '@/lib/release'
 import LogoCorner from '@/components/LogoCorner'
 import StandbyClock from '@/components/StandbyClock'
+import OnboardingPopups from '@/components/OnboardingPopups'
 import ThemedToaster from '@/components/ThemedToaster'
 import { THEME_SCRIPT } from '@/lib/theme-core'
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GlobeDiscovery />
         <BottomNav />
         <StandbyClock />
+        <OnboardingPopups />
         <FlightCompanion />
         <PushAccountGuard />
          <BackgroundMusic />

@@ -54,7 +54,16 @@ async function upstream(path: string, base = primary): Promise<LiveAircraft[]> {
   pending.set(key, run)
   try { return await run } finally { pending.delete(key) }
 }
-export async function live(path: string) { return upstream(path) }
+export async function live(path: string) {
+  const base = await upstream(path)
+  if (process.env.LIVE_EXTRA_SOURCES === 'off') return base
+  const { openSkyNear, mergeAircraft } = await import('@/lib/live-sources')
+  const guard = <T,>(p: Promise<T>) => Promise.race([p, new Promise<never>((_, r) => setTimeout(() => r(new Error('timeout')), 7000))])
+  const jobs = [fallback, ...extraFallbacks].filter(b => b !== primary).map(b => guard(upstream(altPath(b, path), b)))
+  jobs.push(guard(openSkyNear(path)))
+  const done = await Promise.allSettled(jobs)
+  return mergeAircraft(base, ...done.filter((r): r is PromiseFulfilledResult<LiveAircraft[]> => r.status === 'fulfilled').map(r => r.value))
+}
 export async function liveRoute(points: { lat: number; lon: number }[]) {
   const merged = new Map<string, LiveAircraft>()
   for (const p of points) for (const ac of await live(`/point/${p.lat}/${p.lon}/200`)) merged.set(ac.hex, ac)

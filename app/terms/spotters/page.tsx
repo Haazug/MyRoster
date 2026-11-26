@@ -1,0 +1,9 @@
+export default function SpotterTerms(){return <section className="mx-auto min-h-screen max-w-2xl space-y-4 p-5 pb-40 text-sm leading-relaxed text-white/70 sm:p-8">
+ <p className="rounded-xl bg-yellow-400/10 p-3 text-yellow-200">ESBOÇO — não é aconselhamento jurídico. Deve ser revisto por um advogado antes de publicares.</p>
+ <h1 className="text-3xl font-semibold text-white">Termos das fotos de Spotters</h1>
+ <h2 className="text-white">1. Autoria</h2><p>Só podes publicar fotos que tiraste ou para as quais tens autorização escrita do autor. Não publiques fotos de terceiros, de sites ou de agências.</p>
+ <h2 className="text-white">2. Licença</h2><p>Manténs os teus direitos. Ao publicar, dás ao MyRoster uma licença não exclusiva, gratuita e mundial para mostrar a foto na app enquanto ela estiver publicada. Podes apagá-la quando quiseres.</p>
+ <h2 className="text-white">3. Conteúdo proibido</h2><p>Pessoas identificáveis sem consentimento, menores, zonas militares ou de segurança restrita, conteúdo ilegal, ofensivo ou que viole direitos de terceiros.</p>
+ <h2 className="text-white">4. Denúncia e remoção</h2><p>Qualquer pessoa autenticada pode denunciar uma foto. Removemos conteúdo que viole estes termos ou direitos de terceiros. Contacto para pedidos: [EMAIL A PREENCHER].</p>
+ <h2 className="text-white">5. Privacidade</h2><p>Os metadados da foto (incluindo localização GPS/EXIF) são removidos antes do envio. Mostramos o teu username e as informações que preencheres (matrícula, aeroporto). Podes apagar a foto e a conta a qualquer momento. [Responsável pelo tratamento, prazo de conservação e direitos RGPD/lei angolana: A PREENCHER].</p>
+ <h2 className="text-white">6. Fontes de dados de voos</h2><p>Dados ao vivo de adsb.lol, airplanes.live, adsb.one, adsb.fi e OpenSky Network. Algumas fontes são só para uso não comercial: confirma os termos de cada uma antes de monetizar.</p></section>}

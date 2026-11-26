@@ -384,3 +384,12 @@ main [class*="shadow-"] { box-shadow: none !important; }
 /* chips: sem contorno */
 main a[class*="rounded-full"][class*="border"], main button[class*="rounded-full"][class*="border"] { border-color: transparent !important; background: color-mix(in srgb, var(--color-white, #fff) 7%, transparent); }
 /* clean-ui2:end */
+
+/* bloco15-layout */
+@media (min-width:640px) and (max-width:1023px){body{padding-bottom:7rem}}
+@media (min-width:1024px){
+ body{padding-left:15rem}
+ body>nav{position:fixed!important;top:0;bottom:0;left:0!important;transform:none!important;width:15rem!important;max-width:none!important;display:flex!important;flex-direction:column;justify-content:center;gap:.25rem;border-radius:0!important;border:0!important;border-right:1px solid rgba(255,255,255,.08)!important;padding:1rem .75rem!important;overflow-y:auto}
+ body>nav a{flex-direction:row!important;justify-content:flex-start!important;gap:.75rem!important;min-height:2.75rem;padding:0 1rem!important;font-size:.875rem!important;border-radius:.875rem}
+ body>nav button[aria-controls="navigation-more"]{display:none!important}
+}
