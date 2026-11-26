@@ -9,6 +9,7 @@ import './globals.css'
 import FlightCompanion from '@/components/FlightCompanion'
 import GlobeBackground from '@/components/GlobeBackground'
 import BottomNav from '@/components/BottomNav'
+import SpottersNav from '@/components/SpottersNav'
 import BackgroundMusic from '@/components/BackgroundMusic'
 import CookieBanner from '@/components/CookieBanner'
 import PlnDrop from '@/components/PlnDrop'
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GlobeInteraction />
         <GlobeDiscovery />
         <BottomNav />
+        <SpottersNav />
         <StandbyClock />
         <OnboardingPopups />
         <FlightCompanion />

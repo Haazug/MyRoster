@@ -406,3 +406,6 @@ html.light .globe-bg[data-exploring="false"] .globe-veil{background:rgba(244,247
 @media (min-width:1024px){
  html.light .globe-bg[data-exploring="false"] .globe-veil{background:linear-gradient(to right,rgba(244,247,253,0),rgba(244,247,253,.55) 50%,rgba(244,247,253,.92))!important}
 }
+
+/* bloco20: rodape dos spotters mantem 6 colunas no PC */
+@media (min-width:1024px){body>nav[data-spotters-nav]{grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:34rem!important}}

@@ -9,6 +9,7 @@ export default function BottomNav(){
  const t0=useT(),path=usePathname(),[open,setOpen]=useState(false)
  const t=(k:string)=>k==='spotters.title'?'Spotters':(t0 as any)(k)
  const mobile=['/','/search','/live','/trips']
+ if(path.startsWith('/spotters'))return null
  return <>
  {open&&<div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm sm:hidden" onClick={()=>setOpen(false)}><div id="navigation-more" role="dialog" aria-label={t('nav.more')} className="absolute inset-x-3 bottom-24 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#121212] p-3" onClick={e=>e.stopPropagation()}>{links.filter(([href])=>!mobile.includes(href)).map(([href,key,Icon])=><Link key={href} href={href} onClick={()=>setOpen(false)} className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl text-center text-xs text-white/75 hover:bg-white/5"><Icon className="size-5"/>{t(key)}</Link>)}</div></div>}
  <nav aria-label={t('nav.main')} className="fixed bottom-0 left-0 z-40 flex w-full border-t border-white/10 bg-black/90 px-1 pt-1 backdrop-blur-xl sm:left-1/2 sm:bottom-3 sm:grid sm:max-w-2xl sm:-translate-x-1/2 sm:grid-cols-7 sm:rounded-2xl sm:border lg:left-6 lg:max-w-[560px] lg:translate-x-0" style={{paddingBottom:'max(5px, env(safe-area-inset-bottom))'}}>
