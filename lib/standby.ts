@@ -1,4 +1,4 @@
-export const IDLE_MS = 90_000
+export const IDLE_MS = 300_000
 export const LONG_FLIGHT_MIN = 120
 
 export function isFlyPath(path: string) {
