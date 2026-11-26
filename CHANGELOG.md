@@ -1,3 +1,7 @@
+## v2.6.0 — 2026-11-26
+
+Live data from four ADS-B providers with fallback and full credits; same-airport and long-expired flights no longer listed as live; push diagnostics and secret cleaning; top fade under the logo, sound and Explore globe buttons; translated share and route labels; flight plan layout fix; What's new notice centred. See `docs/v2.6.0.md`.
+
 ## v2.5.2 — 2026-11-08
 
 Copilot chat: typing animation, short Markdown sections, a button next to each suggested route (airline chooser when several operate it), called by typing “copilot” in Search, aware of routes the user adds. What’s new notice lists the 2.5.0 changes plus these.

@@ -9,6 +9,7 @@ import { en, pt, it, fr, es, type Dict } from '@/lib/i18n-dict'
 import { V230 } from '@/lib/i18n-v230'
 import { V230B } from '@/lib/i18n-v230b'
 import { V230C } from '@/lib/i18n-community'
+import { V260 } from '@/lib/i18n-v260'
 
 export const LANGS = [
   { code: 'en', label: 'English' },
@@ -21,7 +22,7 @@ export type Lang = (typeof LANGS)[number]['code']
 
 const DICTS: Record<Lang, Dict> = { en: { ...en }, pt: { ...pt }, it: { ...it }, fr: { ...fr }, es: { ...es } }
 for (const [key, values] of Object.entries(interfaceText)) interfaceLanguages.forEach((lang, i) => { DICTS[lang][key] = values[i] })
-for (const l of LANGS) Object.assign(DICTS[l.code], V230[l.code], V230B[l.code], V230C[l.code])
+for (const l of LANGS) Object.assign(DICTS[l.code], V230[l.code], V230B[l.code], V230C[l.code], V260[l.code])
 const KEY = 'myroster.lang'
 const valid = (v: unknown): v is Lang => LANGS.some((l) => l.code === v)
 

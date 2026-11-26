@@ -508,7 +508,8 @@ export default function FlyNowPage() {
         </p>
       </header>
 
-      {readOnly&&<p role="status" className="mt-4 text-sm text-amber-200">{tr('handoff.readOnly')} <button className="underline" onClick={()=>window.dispatchEvent(new Event('myroster:request-handoff'))}>{tr('handoff.follow')}</button></p>}
+      {readOnly&&inactive&&<p role="status" className="mt-4 text-sm text-white/60">{tr('handoff.closed')}</p>}
+      {readOnly&&!inactive&&<p role="status" className="mt-4 text-sm text-amber-200">{tr('handoff.readOnly')} <button className="underline" onClick={()=>window.dispatchEvent(new Event('myroster:request-handoff'))}>{tr('handoff.follow')}</button></p>}
       {syncError&&<p role="status" className="mt-3 text-xs text-white/40">{tr('handoff.offline')}</p>}
       <div className="mt-6 flex justify-between font-mono text-xs text-white/45"><span>{info.orig}</span><span>{info.dest}</span></div>
       <RouteProgressBar label={tr('fly.progress')} elapsed={finished?totalMs:elapsed} total={totalMs} />
@@ -548,7 +549,7 @@ export default function FlyNowPage() {
           <div className="mt-10 border-b border-white/10 pb-8 text-center">
             {takeoffAt ? (
               <>
-                <div className="text-6xl font-light tabular-nums tracking-tight sm:text-7xl text-white">{fmt(elapsed)}</div>
+                <div className="text-6xl font-light tabular-nums tracking-tight sm:text-7xl text-white">{fmt(holding ? elapsed : Math.min(elapsed, totalMs))}</div>
                 <p className="mt-4 text-sm text-white/45">
                   {tr('fly.remaining', { n: Math.ceil(remainingMs / 60_000), b: info.durationMin })}
                 </p>

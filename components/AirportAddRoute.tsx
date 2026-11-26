@@ -67,7 +67,7 @@ export default function AirportAddRoute({ code }: { code: string }) {
           )}
           <div className="flex gap-2">
             <input className={`${inp} uppercase placeholder:normal-case`} placeholder={`${code} ↔ (IATA)`} maxLength={3} value={other} onChange={(e) => setOther(e.target.value)} />
-            <input className={`${inp} uppercase placeholder:normal-case`} placeholder="Flight no. (optional)" value={flight} onChange={(e) => setFlight(e.target.value)} />
+            <input className={`${inp} uppercase placeholder:normal-case`} placeholder="N.º do voo (optional)" value={flight} onChange={(e) => setFlight(e.target.value)} />
             <button type="button" onClick={add} disabled={busy} className="shrink-0 rounded-full bg-white px-5 text-sm font-semibold text-black disabled:opacity-40">Add</button>
           </div>
           {msg && <p className="text-xs text-red-300">{msg}</p>}

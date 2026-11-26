@@ -465,8 +465,8 @@ export function BoardingPass({
               <button key={m} type="button" onClick={() => setMode(m)} className={`rounded-full px-4 py-1.5 font-semibold ${mode === m ? 'bg-white text-black' : 'text-white/60'}`}>{m === 'solo' ? 'Solo' : 'Duo'}</button>
             ))}
           </div>
-          <img src={qr} alt="Share this route" className="mx-auto mt-3 size-56 rounded-xl bg-white p-3" />
-          <p className="mt-2 text-xs text-white/50">{mode === 'duo' ? 'Duo: your friend scans this in MyRoster, Scan, and you both depart at the same time.' : 'Share this route: scan it in MyRoster, Scan.'}</p>
+          <img src={qr} alt={t('share.alt')} className="mx-auto mt-3 size-56 rounded-xl bg-white p-3" />
+          <p className="mt-2 text-xs text-white/50">{mode === 'duo' ? t('share.duo', { scan: t('nav.scan') }) : t('share.solo', { scan: t('nav.scan') })}</p>
         </div>
       )}
 
@@ -485,7 +485,7 @@ export function BoardingPass({
           }}
           className="mt-4 w-full rounded-full border border-white/15 bg-white/10 py-3 text-sm font-semibold"
         >
-          {copiedRoute ? 'Link copied!' : 'Share route'}
+          {copiedRoute ? t('share.copied') : t('share.button')}
         </button>
       )}
 

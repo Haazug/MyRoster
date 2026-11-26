@@ -64,7 +64,7 @@ function elFor(ch: Channel) {
   return a
 }
 
-const target = (ch: Channel) => (muted || bed !== ch ? 0 : Math.min(1, volume * BOOST[ch]))
+const target = (ch: Channel) => (muted || bed !== ch || ch === 'music' ? 0 : Math.min(1, volume * BOOST[ch]))
 
 function apply() {
   if (typeof window === 'undefined') return

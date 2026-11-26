@@ -51,7 +51,7 @@ test('observed numbers and actual aircraft survive live expiry without being pre
  assert.deepEqual(knownRouteNumbers(memory,{iata:'TP',icao:'TAP'},'NBJ','LIS',now+2000),[])
  assert.deepEqual(knownRouteNumbers(memory,{iata:'DT',icao:'DTA'},'LIS','NBJ',now+2000),[])
  assert.deepEqual(rememberRouteNumbers([], [{...f,flightNumber:'DTA6AB'},{...f,flightNumber:'PSBZR'},{...f,source:'timetable'},{...f,onGround:true}],now),[])
- assert.deepEqual(rememberRouteNumbers(memory,[],now+181*86400000),[])
+ assert.equal(rememberRouteNumbers(memory,[],now+181*86400000).length,1,'learned numbers are kept for ten years');assert.deepEqual(rememberRouteNumbers(memory,[],now+3651*86400000),[])
 })
 const {parseAirfieldRadar,mergeRadarStations}=load('lib/radar-airports.ts')
 test('small airfields and heliports contribute only sampling coordinates, with explicit latitude/longitude and no closed fields',()=>{

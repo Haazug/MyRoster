@@ -4,6 +4,11 @@ type Raw = { hex?: string; flight?: string; lat?: number; lon?: number; alt_baro
 export type LiveAircraft = { hex: string; callsign: string; reg?: string; type?: string; lat: number; lon: number; altFt: number | null; onGround: boolean; gs?: number; track?: number; vs?: number; squawk?: string }
 const primary = process.env.LIVE_API_BASE || 'https://api.adsb.lol/v2'
 const fallback = 'https://api.airplanes.live/v2'
+const extraFallbacks = ['https://api.adsb.one/v2', 'https://opendata.adsb.fi/api/v2']
+// adsb.fi uses /lat/{lat}/lon/{lon}/dist/{nm} instead of /point/{lat}/{lon}/{nm}.
+function altPath(base: string, path: string) {
+  return base.includes('adsb.fi') ? path.replace(/^\/point\/(-?[\d.]+)\/(-?[\d.]+)\/(\d+)/, '/lat/$1/lon/$2/dist/$3') : path
+}
 const cache = new Map<string, { at: number; value: LiveAircraft[] }>()
 const pending = new Map<string, Promise<LiveAircraft[]>>()
 const queues = new Map<string, Promise<void>>()
@@ -36,7 +41,12 @@ async function upstream(path: string, base = primary): Promise<LiveAircraft[]> {
       cache.set(key, { at: Date.now(), value })
       return value
     } catch (error) {
-      if (base === primary && base !== fallback) return upstream(path, fallback)
+      if (base === primary) {
+        for (const alt of [fallback, ...extraFallbacks]) {
+          if (alt === base) continue
+          try { return await upstream(altPath(alt, path), alt) } catch {}
+        }
+      }
       // Never present a failed provider request as a successful empty/live response.
       throw error
     }

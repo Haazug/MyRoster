@@ -63,7 +63,7 @@ async function fetchRoute(key: string,deadline=Infinity): Promise<FlightRoute | 
     let value: FlightRoute | null = null
     if (res.ok) {
       const f = (await res.json())?.response?.flightroute
-      if (f?.origin?.iata_code && f?.destination?.iata_code) {
+      if (f?.origin?.iata_code && f?.destination?.iata_code && f.origin.iata_code !== f.destination.iata_code) {
         value = {
           callsign: key,
           flightNumber: f.callsign_iata || '',

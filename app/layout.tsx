@@ -5,7 +5,6 @@ import NavigationHistory from '@/components/NavigationHistory'
 import GlobeInteraction from '@/components/GlobeInteraction'
 import AppContent from '@/components/AppContent'
 import type { Metadata, Viewport } from 'next'
-import { Toaster } from 'sonner'
 import './globals.css'
 import FlightCompanion from '@/components/FlightCompanion'
 import GlobeBackground from '@/components/GlobeBackground'
@@ -19,6 +18,9 @@ import LanguageGate from '@/components/LanguageGate'
 import LegalFooter from '@/components/LegalFooter'
 import {APP_RELEASE} from '@/lib/release'
 import LogoCorner from '@/components/LogoCorner'
+import StandbyClock from '@/components/StandbyClock'
+import ThemedToaster from '@/components/ThemedToaster'
+import { THEME_SCRIPT } from '@/lib/theme-core'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL||`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL||process.env.VERCEL_URL||LEGAL.url}`),
@@ -39,11 +41,12 @@ export const metadata: Metadata = {
   title: 'MyRoster — Flight planning, simplified',
   description: 'Explore airline networks and routes around the world.',
 }
-export const viewport: Viewport = { themeColor: '#0a0a0a', colorScheme: 'dark', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#0a0a0a', colorScheme: 'dark light', width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body className="overflow-x-hidden bg-[#0a0a0a] text-white antialiased" suppressHydrationWarning>
         <GlobeBackground />
         <LogoCorner />
@@ -52,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GlobeInteraction />
         <GlobeDiscovery />
         <BottomNav />
+        <StandbyClock />
         <FlightCompanion />
         <PushAccountGuard />
          <BackgroundMusic />
@@ -60,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JingleOnClick />
         <ExternalOpen />
         <CookieBanner />
-        <Toaster theme="dark" position="top-center" richColors />
+        <ThemedToaster />
       </body>
     </html>
   )

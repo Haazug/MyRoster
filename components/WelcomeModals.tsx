@@ -21,7 +21,7 @@ export default function WelcomeModals(){
  const closeNew=()=>{set(SEEN,WHATS_NEW.version);setStep(!get(ASKED)&&typeof Notification!=='undefined'&&Notification.permission==='default'?'notif':'none')}
  const closeNotif=()=>{set(ASKED,'1');setStep('none')}
  if(step==='none')return null
- const box="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center"
+ const box="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
  const card="w-full max-w-sm rounded-2xl border border-white/15 bg-[#0b0b0b] p-5 text-white shadow-xl"
  if(step==='new')return <div className={box} role="dialog" aria-modal="true"><div className={card}>
   <h2 className="text-lg font-semibold">{t('new.title',{v:WHATS_NEW.version})}</h2>

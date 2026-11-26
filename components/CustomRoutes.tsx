@@ -84,15 +84,15 @@ export function CustomRoutes({ airlineKey }: { airlineKey: string }) {
                 </div>
                 <ChevronRight className="size-5 shrink-0 text-white/30" />
               </Link>
-              <button aria-label="Delete route" onClick={() => setAll((cur) => cur.filter((x) => x.id !== r.id))} className="p-2 text-white/40 hover:text-white"><Trash2 className="size-4" /></button>
+              <button aria-label={t('route.delete')} onClick={() => setAll((cur) => cur.filter((x) => x.id !== r.id))} className="p-2 text-white/40 hover:text-white"><Trash2 className="size-4" /></button>
             </div>
           ))}
         </div>
       )}
       <div className="mt-3 flex gap-2">
-        <input className={inp} placeholder="From (NBJ)" maxLength={3} value={from} onChange={(e) => setFrom(e.target.value)} />
-        <input className={inp} placeholder="To (GRU)" maxLength={3} value={to} onChange={(e) => setTo(e.target.value)} />
-        <input className={inp} placeholder="Flight no." value={flight} onChange={(e) => setFlight(e.target.value)} />
+        <input className={inp} placeholder={t('ph.from')} maxLength={3} value={from} onChange={(e) => setFrom(e.target.value)} />
+        <input className={inp} placeholder={t('ph.to')} maxLength={3} value={to} onChange={(e) => setTo(e.target.value)} />
+        <input className={inp} placeholder={t('ph.flight')} value={flight} onChange={(e) => setFlight(e.target.value)} />
         <button onClick={add} disabled={busy || !from || !to} className="flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-black disabled:opacity-40"><Plus className="size-4" /></button>
       </div>
       {msg && <p className="mt-2 text-xs text-red-300">{msg}</p>}

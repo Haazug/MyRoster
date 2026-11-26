@@ -1,22 +1,23 @@
 import {createClient} from '@supabase/supabase-js'
 import webPush from 'web-push'
 import {timingSafeEqual} from 'node:crypto'
+import {cleanEnv} from './push-env'
 import {interfaceText,interfaceLanguages} from './interface-i18n'
 import {pushPreferences,pushStage,scheduleTag,type PushStage} from './push-model'
 
 export function pushAdmin(){
- const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY
+ const url=cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL),key=cleanEnv(process.env.SUPABASE_SERVICE_ROLE_KEY)
  if(!url||!key)throw Error('Push not configured')
  return createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}})
 }
 export function pushKeys(){
- const publicKey=process.env.WEB_PUSH_VAPID_PUBLIC_KEY,privateKey=process.env.WEB_PUSH_VAPID_PRIVATE_KEY,subject=process.env.WEB_PUSH_VAPID_SUBJECT
+ const publicKey=cleanEnv(process.env.WEB_PUSH_VAPID_PUBLIC_KEY),privateKey=cleanEnv(process.env.WEB_PUSH_VAPID_PRIVATE_KEY),subject=cleanEnv(process.env.WEB_PUSH_VAPID_SUBJECT)
  if(!publicKey||!privateKey||!subject)throw Error('Push not configured')
  webPush.setVapidDetails(subject,publicKey,privateKey)
  return {publicKey}
 }
 export function cronAuthorized(request:Request){
- const secret=process.env.PUSH_CRON_SECRET,given=request.headers.get('authorization')||'',expected=`Bearer ${secret||''}`
+ const secret=cleanEnv(process.env.PUSH_CRON_SECRET),given=request.headers.get('authorization')||'',expected=`Bearer ${secret||''}`
  return !!secret&&Buffer.byteLength(given)===Buffer.byteLength(expected)&&timingSafeEqual(Buffer.from(given),Buffer.from(expected))
 }
 export async function pushUser(request:Request,db:ReturnType<typeof pushAdmin>){

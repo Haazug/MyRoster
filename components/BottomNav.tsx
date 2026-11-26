@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {useState} from 'react'
 import { useT } from '@/lib/i18n'
-import { Home,Search,Radio,Globe2,MapPin,Ticket,Star,Shuffle,PlaneTakeoff,QrCode,UserRound,Menu,X } from 'lucide-react'
-const links=[['/','nav.myroster',Home],['/search','nav.search',Search],['/live','live.title',Radio],['/airlines','nav.airlines',Globe2],['/airports','nav.airports',MapPin],['/trips','trip.title',Ticket],['/favourites','search.favourites',Star],['/random','nav.random',Shuffle],['/free','nav.free',PlaneTakeoff],['/scan','nav.scan',QrCode],['/profile','nav.profile',UserRound]] as const
+import { Home,Search,Radio,Globe2,MapPin,Ticket,Star,Shuffle,PlaneTakeoff,QrCode,UserRound,Menu,X,Clock3 } from 'lucide-react'
+const links=[['/','nav.myroster',Home],['/search','nav.search',Search],['/live','live.title',Radio],['/airlines','nav.airlines',Globe2],['/airports','nav.airports',MapPin],['/trips','trip.title',Ticket],['/favourites','search.favourites',Star],['/random','nav.random',Shuffle],['/clock','clock.title',Clock3],['/free','nav.free',PlaneTakeoff],['/scan','nav.scan',QrCode],['/profile','nav.profile',UserRound]] as const
 export default function BottomNav(){
  const t=useT(),path=usePathname(),[open,setOpen]=useState(false)
  const mobile=['/','/search','/live','/trips']

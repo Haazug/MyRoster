@@ -6,8 +6,8 @@ const airlines=[{id:'dta',iata:'DT',icao:'DTA',name:'TAAG',country:'Angola',acti
 const route=(id,from,to)=>({airlineId:id,from,to,codeshare:false,equip:[]})
 const routes=[route('dta','NBJ','LIS'),route('dta','LIS','NBJ'),route('tap','NBJ','LIS'),route('tap','LIS','NBJ'),route('tap','LIS','AMS'),route('tap','AMS','LIS')]
 const db={airports:new Map(airports.map(a=>[a.iata,a])),airlines:new Map(airlines.map(a=>[a.id,a])),hubs:new Map([['dta',['NBJ']],['tap',['LIS']]]),routesByAirline:new Map(airlines.map(a=>[a.id,routes.filter(r=>r.airlineId===a.id)])),routesByAirport:new Map(airports.map(a=>[a.iata,routes.filter(r=>r.from===a.iata||r.to===a.iata)]))}
-test('discovery is available only in exploration on the home page, never on route or flight pages',()=>{
- assert(canDiscoverGlobe('/',true));assert(!canDiscoverGlobe('/',false));for(const path of ['/route/DT/NBJ-LIS','/flights/DT-NBJ-LIS/fly','/airports','/airlines','/live'])assert(!canDiscoverGlobe(path,true))
+test('discovery is available only while exploring, on the home, route, airline and airport pages, never on flight pages or lists',()=>{
+ assert(canDiscoverGlobe('/',true));assert(!canDiscoverGlobe('/',false));for(const path of ['/flights/DT-NBJ-LIS/fly','/airports','/airlines','/live'])assert(!canDiscoverGlobe(path,true));for(const path of ['/route/DT/NBJ-LIS','/airlines/dta','/airports/NBJ'])assert(canDiscoverGlobe(path,true))
 })
 test('the catalog counts destinations once and distinguishes country domicile from airport operators',()=>{
  const data=buildGlobeDiscovery(db)

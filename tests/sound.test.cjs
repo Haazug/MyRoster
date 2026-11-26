@@ -13,5 +13,5 @@ test('background starts off; muting music leaves effects working, and ambient au
  await sound.play('ding');assert.equal(started,1);assert.equal(sound.getState().muted,true);assert.equal(media,0);assert.equal(nav.audioSession.type,'ambient')
  sound.setEffectsMuted(true);await sound.play('ding');assert.equal(started,1)
  sound.setEffectsMuted(false);await sound.play('dingdong');assert.equal(started,2)
- sound.setMuted(false);assert(media>0);assert.equal(sound.getState().effectsMuted,false)
+ sound.setMuted(false);assert.equal(media,0,'background music is removed');sound.setBed('cabin');assert(media>0,'cabin noise still plays during a flight');assert.equal(sound.getState().effectsMuted,false)
 })

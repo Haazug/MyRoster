@@ -97,7 +97,7 @@ test('provider authentication/quota failures are not cached as an empty successf
 
 test('a lost long-haul position remains an explicit estimate until its bounded uncertainty window expires', () => {
  const expiresAt=radarExpiry(now,3000,500)
- assert.equal(expiresAt,now+7*3600_000)
+ assert.equal(expiresAt,now+6*3600_000+10*60_000)
  const flight={...timetableRecord(raw({}),now),source:'radar',hex:'ABC123',observedAt:now,expiresAt}
  assert.equal(currentFlights([flight],now+2*3600_000)[0].status,'estimated')
  assert.equal(currentFlights([flight],now+2*3600_000)[0].remainingMinutes,null)

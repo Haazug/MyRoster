@@ -12,9 +12,9 @@ export default function RouteProgressBar({
   const percent = progressFraction(elapsed,total)*100
 
   return (
-    <div role="progressbar" aria-label={label||'Route progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)} className="mt-4 rounded-full bg-white/15 h-2 overflow-hidden">
+    <div role="progressbar" aria-label={label||'Route progress'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)} className="mt-4 rounded-full bg-white/15 h-[3px] overflow-hidden">
       <div
-        className="h-full bg-green-400 transition-all duration-500"
+        className="h-full bg-[#1f88ff] transition-all duration-500"
         style={{ width: `${percent}%` }}
       />
     </div>

@@ -190,7 +190,7 @@ export const pt: Dict = {
 
   'home.kicker': 'A tua escala',
   'home.title': 'Pronto para descolar.',
-  'home.sub': 'Explora redes reais de companhias aéreas, planeia os teus voos com o SimBrief e mantém a tua próxima rota à mão.',
+  'home.sub': 'Planeia o teu próximo voo.',
   'home.search': 'Pesquisar voos',
   'home.airlines': 'Ver companhias',
   'home.f1': 'Redes reais',
@@ -199,7 +199,7 @@ export const pt: Dict = {
   'home.f2d': 'Importa os teus dados do SimBrief',
   'home.f3': 'Acompanhamento',
   'home.f3d': 'Acompanha as fases do teu voo',
-  'home.note': 'Adiciona um voo futuro à tua escala. Vê as rotas das companhias para encontrar a próxima, ou importa o teu plano de voo do SimBrief para um acompanhamento completo.',
+  'home.note': 'Escolhe uma rota ou importa o teu plano.',
 
   'cookie.aria': 'Consentimento de cookies',
   'cookie.title': 'A tua privacidade',

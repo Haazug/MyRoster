@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { Camera, Copy, Users, LogOut, LogIn, Lock } from 'lucide-react'
 import { CookieSettingsButton } from '@/components/CookieBanner'
 import { LanguageSelect } from '@/components/LanguageGate'
+import { ThemeSelect } from '@/components/ThemeSelect'
 import { useT, useLang } from '@/lib/i18n'
 import { supabase } from '@/lib/supabase'
 import { featuredAirline } from '@/lib/custom-airlines'
@@ -434,7 +435,7 @@ export default function ProfilePage() {
         )}
       </div>
       <PushSettings/>
-      <div id="settings" className="mt-8 scroll-mt-16 border-t border-white/10 py-6"><h2 className="text-xl font-semibold">{t('settings.title')}</h2><p className="mt-2 font-mono text-xs text-white/35">MyRoster · v{APP_VERSION}</p><p className="mt-2 text-sm text-white/45">{t('settings.languageHint')}</p><LanguageSelect className="mt-5"/><CookieSettingsButton className="mt-5 min-h-11 text-sm text-white/50"/></div>
+      <div id="settings" className="mt-8 scroll-mt-16 border-t border-white/10 py-6"><h2 className="text-xl font-semibold">{t('settings.title')}</h2><p className="mt-2 font-mono text-xs text-white/35">MyRoster · v{APP_VERSION}</p><p className="mt-2 text-sm text-white/45">{t('settings.languageHint')}</p><LanguageSelect className="mt-5"/><ThemeSelect className="mt-6"/><CookieSettingsButton className="mt-5 min-h-11 text-sm text-white/50"/></div>
     </section>
   )
 }

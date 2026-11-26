@@ -188,7 +188,7 @@ export default function GlobeInner() {
     if(!from||!to)return []
     if(progress===undefined)return wps?[basePath]:[]
     const done=splitRoute(routePoints,progress).done
-    return done.length>1?[basePath,{pts:done.map(w=>[w.lat,w.lon,0.016]),color:'#4ade80'}]:[basePath]
+    return done.length>1?[basePath,{pts:done.map(w=>[w.lat,w.lon,0.016]),color:'#ffffff'}]:[basePath]
   },[from,to,progress,wps,routePoints,basePath])
   const arcs=useMemo(()=>network?network.slice(0,600).map(r=>({startLat:r.from.lat,startLng:r.from.lon,endLat:r.to.lat,endLng:r.to.lon})):from&&to&&progress===undefined&&!wps?[{startLat:from.lat,startLng:from.lon,endLat:to.lat,endLng:to.lon}]:[],[network,from,to,progress===undefined,wps])
   const airports=view.mode==='airports'?view.airports:undefined
@@ -224,9 +224,9 @@ export default function GlobeInner() {
         globeOffset={discovering&&selection&&size.width<768?[0,-size.height*.18]:!exploring&&isIPad?[Math.min(250-size.width/2,0),0]:[0,0]}
         globeImageUrl="/globe/earth-blue-marble.jpg"
         bumpImageUrl="/globe/earth-topology.png"
-        backgroundImageUrl="/globe/night-sky.png"
+        backgroundColor="rgba(0,0,0,0)"
         atmosphereColor="#1f88ff"
-        atmosphereAltitude={0.16}
+        atmosphereAltitude={0.1}
         polygonsData={polygons}
         polygonAltitude={.001}
         polygonCapColor={()=>'rgba(0,0,0,0)'}
@@ -248,8 +248,8 @@ export default function GlobeInner() {
         particleLabel={(p:any)=>p?.iata||''}
         onParticleClick={discovering?(p:any)=>{if(p?.iata)select({kind:'airport',id:p.iata})}:undefined}
         arcsData={arcs}
-        arcColor={() => (view.mode === 'route' ? ['rgba(255,255,255,0.9)', 'rgba(31,136,255,1)'] : ['rgba(85,167,255,0.18)', 'rgba(130,195,255,0.9)'])}
-        arcStroke={view.mode === 'route' ? 0.85 : 0.22}
+        arcColor={() => (view.mode === 'route' ? ['rgba(255,255,255,0.9)', 'rgba(31,136,255,1)'] : ['rgba(255,255,255,0.04)', 'rgba(190,220,255,0.4)'])}
+        arcStroke={view.mode === 'route' ? 0.7 : 0.16}
         arcAltitudeAutoScale={view.mode === 'route' ? 0.25 : 0.2}
         arcsTransitionDuration={0}
         pathsData={paths}
@@ -276,7 +276,7 @@ export default function GlobeInner() {
         ringMaxRadius={Math.min(4,Math.max(0.5,(cam?.alt||1)*2))}
         ringPropagationSpeed={1.6}
         ringRepeatPeriod={1800}
-        labelsData={selectedPoints}
+        labelsData={exploring||size.width>=1024?selectedPoints:[]}
         labelLat="lat"
         labelLng="lon"
         labelText={(p:any)=>`${p.iata} · ${p.city || p.name || ''}`}

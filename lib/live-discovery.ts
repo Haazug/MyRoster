@@ -10,7 +10,7 @@ import { getDb,getRadarAirports } from '@/lib/db'
 import { getLiveHistory } from '@/lib/live-history'
 import type { LiveHistory, HistoryRecord, SyncState } from '@/lib/live-history-sqlite'
 import { AviationstackTimetable } from '@/lib/live-timetable'
-import { FlightObservations, currentFlights, radarExpiry, airportDirection, flightIdentity, type ResolvedFlight } from '@/lib/live-model'
+import { FlightObservations, currentFlights, etaExpired, radarExpiry, airportDirection, flightIdentity, type ResolvedFlight } from '@/lib/live-model'
 
 // In-memory fallback keeps live requests useful when the configured persistent store is unavailable.
 const observations = new FlightObservations()
@@ -64,7 +64,7 @@ function routeCandidate(a:LiveAircraft,iata:ReadonlySet<string>){
 }
 function routeFresh(old:ResolvedFlight|undefined,a:LiveAircraft,now:number){return !!(old&&!old.onGround&&!old.terminal&&old.from&&old.to&&old.callsign===a.callsign&&now-(old.routeCheckedAt||0)<5*60_000)}
 function negativeFresh(old:ResolvedFlight|undefined,a:LiveAircraft,now:number){return !!(old&&(!old.from||!old.to)&&old.callsign===a.callsign&&now-(old.routeCheckedAt||0)<60_000)}
-async function discover(code: string, station?:RadarAirport, limit=20) {
+async function discover(code: string, station?:RadarAirport, limit=20, radius=250) {
   if (Date.now() - (scanned.get(code) || 0) < 45_000) return
   const existing = pending.get(code)
   if (existing) return existing
@@ -72,7 +72,7 @@ async function discover(code: string, station?:RadarAirport, limit=20) {
     const db = await getDb(),ap=station||db.airports.get(code)
     if(!ap)return
     const iata=new Set(db.airlines?[...db.airlines.values()].map(a=>a.iata):[])
-    const aircraft=await live(`/point/${ap.lat}/${ap.lon}/250`),observedAt=Date.now(),deadline=observedAt+12000
+    const aircraft=await live(`/point/${ap.lat}/${ap.lon}/${radius}`),observedAt=Date.now(),deadline=observedAt+12000
     const known=await knownFlights(),candidates:LiveAircraft[]=[],refreshed:HistoryRecord[]=[]
     for(const a of aircraft){
      const old=known.get(a.hex)
@@ -106,7 +106,7 @@ async function discoverRadar(background=false){
   if(previous&&Date.now()-previous.checkedAt<45_000)return {codes:[],...previous}
   const airports=await getRadarAirports()
   const batch=mixedRadarBatch(airports,previous?.nextOffset,limit)
-  const results=await Promise.allSettled(batch.points.map(point=>discover(point.id,point,5)))
+  const results=await Promise.allSettled(batch.points.map(point=>discover(point.id,point,5,140)))
   // Advance even if a station fails: one timeout must not starve the rest of the world.
   // Failed stations are revisited on the next sweep and this request remains degraded.
   const state={checkedAt:Date.now(),nextOffset:batch.nextOffset,complete:batch.complete,total:batch.total}
@@ -196,7 +196,7 @@ export async function discoverFlights(airport?: string, options: { background?: 
   const data = (airport ? flights.filter(f => airportDirection(f, airport)) : flights).map(f => ({
     ...enrichLiveEstimate(f,db.airports), fromCity: f.fromCity || db.airports.get(f.from || '')?.city || '', toCity: f.toCity || db.airports.get(f.to || '')?.city || '',
     ...(airport ? { kind: airportDirection(f, airport) } : {}),
-  }))
+  })).filter(f => !etaExpired(f))
   const global=outcomes[outcomes.length-1] as PromiseSettledResult<Awaited<ReturnType<typeof discoverGlobal>>>
   const routeFailures=global.status==='fulfilled'?(global.value.failedRoutes||0):0
   const sourceOutcomes=outcomes.filter((_,i)=>i!==outcomes.length-2||options.radar!==false)

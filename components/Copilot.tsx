@@ -10,6 +10,7 @@ import { estimateBlockMinutes } from '@/lib/flight-time'
 import { routeMinutes, nmBetween } from '@/lib/time-match'
 import { AirlineLogo } from '@/components/AirlineLogo'
 import { fixName } from '@/lib/airline-names'
+import { memoryNote, MEMORY_LIMIT } from '@/lib/copilot-memory'
 
 type Msg = { role: 'user' | 'assistant'; content: string; fresh?: boolean }
 const fetcher = (u: string) => fetch(u).then((r) => r.json())
@@ -112,6 +113,26 @@ export default function Copilot() {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [queued, setQueued] = useState('')
+  const [memory, setMemory] = useState<string[]>([])
+  const [showMem, setShowMem] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const memoryText = memory.length ? `The user asked you to remember: ${memory.join('; ')}. ` : ''
+  useEffect(() => {
+    try {
+      const h = JSON.parse(localStorage.getItem('myroster.copilot.history') || '[]')
+      if (Array.isArray(h)) setMsgs(h.filter((x: any) => x && (x.role === 'user' || x.role === 'assistant') && typeof x.content === 'string').slice(-40).map((x: any) => ({ role: x.role, content: x.content })))
+      const m = JSON.parse(localStorage.getItem('myroster.copilot.memory') || '[]')
+      if (Array.isArray(m)) setMemory(m.filter((x: any) => typeof x === 'string').slice(0, MEMORY_LIMIT))
+    } catch {}
+    setLoaded(true)
+  }, [])
+  useEffect(() => {
+    if (!loaded) return
+    try {
+      localStorage.setItem('myroster.copilot.history', JSON.stringify(msgs.slice(-40).map(({ role, content }) => ({ role, content }))))
+      localStorage.setItem('myroster.copilot.memory', JSON.stringify(memory))
+    } catch {}
+  }, [msgs, memory, loaded])
   const end = useRef<HTMLDivElement>(null)
   const m = path.match(/^\/airlines\/([^/]+)/)
   const airlineId = m ? decodeURIComponent(m[1]) : null
@@ -154,10 +175,19 @@ export default function Copilot() {
     const raw = (override ?? text).trim()
     const content = (raw.replace(/^copilot[\s,:;-]*/i, '') || raw).slice(0, 600)
     if (!content || busy) return
+    const note = memoryNote(content)
+    if (note) {
+      const user: Msg = { role: 'user', content }
+      setText('')
+      if (memory.length >= MEMORY_LIMIT) { setMsgs([...msgs, user, { role: 'assistant', content: t('copilot.memoryFull') }]); return }
+      setMemory([...memory, note])
+      setMsgs([...msgs, user, { role: 'assistant', content: t('copilot.memorySaved', { note }) }])
+      return
+    }
     const next: Msg[] = [...msgs, { role: 'user', content }]
     setMsgs(next); setText(''); setBusy(true); setErr('')
     try {
-      const r = await fetch('/api/copilot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: next.slice(-8).map((x) => ({ role: x.role, content: x.content })), context, lang }) })
+      const r = await fetch('/api/copilot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: next.slice(-16).map((x) => ({ role: x.role, content: x.content })), context: memoryText + context, lang }) })
       const d = await r.json().catch(() => ({}))
       if (r.status === 429) setErr(t('copilot.limit'))
       else if (!r.ok || !d.reply) setErr(t('copilot.unavailable'))
@@ -196,11 +226,29 @@ export default function Copilot() {
       {open && (
         <div role="dialog" aria-label={t('copilot.title')} className="fixed bottom-24 right-4 z-50 flex h-[min(75dvh,36rem)] w-[min(94vw,26rem)] flex-col rounded-3xl bg-[#111] shadow-2xl ring-1 ring-white/10 sm:bottom-6">
           <div className="flex items-center justify-between px-4 pt-4">
-            <p className="text-sm font-semibold">{t('copilot.title')}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-semibold">{t('copilot.title')}</p>
+              <button type="button" aria-pressed={showMem} onClick={() => setShowMem((v) => !v)} className="min-h-11 rounded-full border border-white/15 px-3 text-[11px] text-white/70">{t('copilot.memory')}{memory.length ? ` · ${memory.length}` : ''}</button>
+              {msgs.length > 0 && <button type="button" onClick={() => { setMsgs([]); setErr('') }} className="min-h-11 rounded-full border border-white/15 px-3 text-[11px] text-white/70">{t('copilot.new')}</button>}
+            </div>
             <button type="button" aria-label={t('copilot.close')} onClick={() => setOpen(false)} className="p-1 text-white/50 hover:text-white"><X className="size-4" /></button>
           </div>
           <div className="mt-2 flex-1 space-y-3 overflow-y-auto px-4 pb-2 text-sm leading-relaxed">
             <p className="rounded-2xl bg-white/[.06] px-3 py-2 text-white/70">{t('copilot.hello')}</p>
+            {showMem && (
+              <div className="rounded-2xl border border-white/10 px-3 py-2 text-xs text-white/70">
+                {memory.length === 0 ? <p>{t('copilot.memoryEmpty')}</p> : (
+                  <ul className="space-y-1">
+                    {memory.map((n, i) => (
+                      <li key={i} className="flex items-center justify-between gap-2">
+                        <span className="min-w-0 flex-1">{n}</span>
+                        <button type="button" onClick={() => setMemory(memory.filter((_, j) => j !== i))} className="min-h-11 shrink-0 px-2 text-white/50 hover:text-white">{t('copilot.forget')}</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
             {msgs.map((x, i) => x.role === 'user' ? (
               <p key={i} className="ml-8 rounded-2xl bg-white px-3 py-2 text-black">{x.content}</p>
             ) : (

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     if (hits.size > 5000) hits.delete(hits.keys().next().value!)
 
     const body = await request.json().catch(() => null)
-    const raw = Array.isArray(body?.messages) ? body.messages.slice(-8) : []
+    const raw = Array.isArray(body?.messages) ? body.messages.slice(-16) : []
     const messages = raw
       .filter((m: any) => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string')
       .map((m: any) => ({ role: m.role, content: m.content.slice(0, 800) }))

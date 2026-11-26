@@ -244,12 +244,12 @@ export default function FlightPlanPage() {
           <Field label={t('plan.speed')}><input className={inputCls} placeholder="M.82 or 450" value={form.speed} onChange={(e) => set('speed', e.target.value)} /></Field>
         </div>
 
-        <div className="mt-4 grid grid-cols-4 rounded-2xl bg-white/[.04] p-3 text-center text-xs">
+        <div className="mt-4 grid grid-cols-2 gap-y-3 rounded-2xl bg-white/[.04] p-3 text-center text-xs sm:grid-cols-4">
           <div><p className="text-white/40">{t('plan.distance')}</p><p className="mt-1 text-sm font-semibold">{geo ? `${geo.distanceNm.toLocaleString('en-US')} nm` : '—'}</p></div>
           <div><p className="text-white/40">{t('plan.departure')}</p><p className="mt-1 text-sm font-semibold">{form.time}</p></div>
           <div>
             <p className="text-white/40">{t('plan.blockTime')}</p>
-            <input className="mt-1 w-14 rounded bg-transparent text-center text-sm font-semibold outline-none" type="number" value={form.duration} onChange={(e) => set('duration', Number(e.target.value))} />
+            <div className="mt-1 flex items-baseline justify-center gap-1"><input className="w-12 rounded bg-transparent text-center text-sm font-semibold outline-none" type="number" value={form.duration} onChange={(e) => set('duration', Number(e.target.value))} /><span className="text-xs text-white/50">{t('plan.minUnit')}</span></div>
           </div>
           <div><p className="text-white/40">{t('plan.arrival')}</p><p className="mt-1 text-sm font-semibold">{hhmm(depMin + form.duration)}</p></div>
         </div>

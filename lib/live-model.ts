@@ -64,7 +64,7 @@ export function flightNumberPart(code: string, iata: string, icao: string) {
 
 export function currentFlights(flights: ResolvedFlight[], now = Date.now()) {
   const terminal = flights.filter(f => f.terminal || f.onGround)
-  const visible = flights.filter(f => !f.onGround && !f.terminal && f.from && f.to &&
+  const visible = flights.filter(f => !f.onGround && !f.terminal && f.from && f.to && f.from !== f.to &&
     now < (f.expiresAt ?? f.observedAt + 20 * 60_000) && !terminal.some(t =>
       (t.updatedAt ?? t.observedAt) >= (f.updatedAt ?? f.observedAt) &&
       ((t.source !== 'timetable' && t.hex && t.hex === f.hex) || (t.flightNumber === f.flightNumber && t.from === f.from && t.to === f.to && t.serviceDate === f.serviceDate))))
@@ -97,4 +97,10 @@ export function displayFlightNumber(code:string,iata='',icao=''){
 export function operationalCallsign(code:string,icao:string){
  const raw=String(code||'').trim().toUpperCase().replace(/[\s-]/g,'')
  return icao && raw.startsWith(icao) && /^\d[A-Z0-9]{0,4}$/.test(raw.slice(icao.length)) ? raw : ''
+}
+
+// A flight whose estimated arrival passed long ago has landed or the estimate is stale: do not list it as live.
+export function etaExpired(f: Pick<ResolvedFlight, 'eta' | 'arrivesAt'>, now = Date.now()) {
+  const eta = f.eta ?? f.arrivesAt
+  return typeof eta === 'number' && Number.isFinite(eta) && now > eta + 45 * 60_000
 }
