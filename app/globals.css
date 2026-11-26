@@ -395,3 +395,14 @@ main a[class*="rounded-full"][class*="border"], main button[class*="rounded-full
 /* pesquisa: um so contorno (no contentor), o campo interior fica transparente */
 main :has(> svg + input) > input{background:transparent!important;box-shadow:none!important;outline:none!important;border-radius:0!important}
 main :has(> svg + input:focus-visible){box-shadow:0 0 0 2px rgba(31,136,255,.55)}
+
+/* bloco18 */
+@media (min-width:1024px){
+ body>nav{grid-template-columns:repeat(13,minmax(0,1fr))!important;left:50%!important;transform:translateX(-50%)!important}
+}
+/* globo no modo claro: mais presente, veu mais leve */
+html.light .globe-bg .globe-layer{opacity:.8;filter:saturate(1.1) brightness(1.12)}
+html.light .globe-bg[data-exploring="false"] .globe-veil{background:rgba(244,247,253,.4)!important}
+@media (min-width:1024px){
+ html.light .globe-bg[data-exploring="false"] .globe-veil{background:linear-gradient(to right,rgba(244,247,253,0),rgba(244,247,253,.55) 50%,rgba(244,247,253,.92))!important}
+}
